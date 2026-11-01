@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d14" />
+  <title>CYBERNET // ORBITAL DESK</title>
+</head>
+<body>
+  <div class="widget-shell">
+    <main class="widget-panel glass">
+      <div class="glass-reflection" aria-hidden="true"></div>
+      <header class="window-bar">
+        <div class="window-identity"><span class="brand-mark">CN</span><span>CYBERNET <b>•</b> <span id="profile-name-display">ORBITAL DESK</span></span></div>
+        <div class="window-controls">
+          <button id="theme-toggle" type="button" aria-label="Switch to light mode">☼</button>
+          <button id="profile-open" class="profile-open" type="button" aria-label="Edit profile">ID</button>
+          <button id="admin-open" class="admin-open" type="button" aria-label="Open owner-only admin app">ADM</button>
+          <button id="window-minimize" type="button" aria-label="Collapse into dynamic island">−</button>
+          <button id="window-fullscreen" type="button" aria-label="Enter fullscreen" aria-pressed="false">⛶</button>
+          <button id="window-close" class="close-window" type="button" aria-label="Close widget">×</button>
+        </div>
+      </header>
+
+      <section class="widget-heading">
+        <div>
+          <p class="eyebrow">ARCH LINUX <span>•</span> YOUR DESKTOP AT A GLANCE</p>
+          <h1>ORBITAL <span>SYSTEMS</span></h1>
+        </div>
+        <div class="heading-status">
+          <select id="timezone-select" class="timezone-select" aria-label="Choose clock city">
+            <option value="Asia/Kolkata">BENGALURU // IST</option>
+            <option value="Europe/London">LONDON // GMT</option>
+            <option value="America/New_York">NEW YORK // ET</option>
+            <option value="America/Los_Angeles">LOS ANGELES // PT</option>
+            <option value="Asia/Tokyo">TOKYO // JST</option>
+            <option value="Asia/Dubai">DUBAI // GST</option>
+            <option value="Asia/Singapore">SINGAPORE // SGT</option>
+            <option value="Australia/Sydney">SYDNEY // AEST</option>
+          </select>
+          <time id="local-clock" class="local-clock">--:--:--</time>
+          <span id="local-date" class="local-date">--- // ---</span>
+          <div class="live-indicator"><i></i> ONLINE</div>
+        </div>
+      </section>
+
+      <div class="widget-body">
+        <section class="globe-module music-module" aria-label="Music spectrum analyzer">
+          <div class="module-rail"><span>SONIC ANALYSIS</span><span id="audio-status">READY // NO TRACK</span></div>
+          <div id="canvas-container">
+            <canvas id="music-visualizer" aria-label="Live music frequency spectrum"></canvas>
+            <div class="audio-idle-label" id="audio-idle-label"><span>LOAD A TRACK TO BEGIN</span><i></i></div>
+            <div class="audio-readouts" aria-label="Frequency band levels">
+              <div><span>BASS</span><strong id="audio-bass">--%</strong></div>
+              <div><span>MIDS</span><strong id="audio-mids">--%</strong></div>
+              <div><span>TREBLE</span><strong id="audio-treble">--%</strong></div>
+            </div>
+            <aside id="system-hud" class="system-hud" aria-label="Live system telemetry" aria-hidden="true" hidden>
+              <div class="hud-header">
+                <span><i></i> LIVE DEVICE READOUT</span>
+                <button id="hud-close" type="button" aria-label="Close system telemetry">×</button>
+              </div>
+              <div class="hud-row gpu-row"><span class="hud-label">GRAPHICS</span><strong id="hud-gpu-name">SCANNING...</strong></div>
+              <div class="hud-row battery-row"><span class="hud-label">BATTERY</span><strong id="hud-battery-level">--%</strong></div>
+              <div class="hud-meter battery-meter"><div id="hud-battery-bar"></div></div>
+              <div class="hud-row uptime-row"><span class="hud-label">SESSION UPTIME</span><strong id="hud-uptime">--</strong></div>
+              <div class="hud-footer"><span id="hud-charge-status">STATUS: SCANNING</span><span id="hud-source">NODE SYS</span></div>
+            </aside>
+          </div>
+          <div class="audio-controls">
+            <input id="audio-file-input" type="file" accept="audio/*" hidden />
+            <div class="audio-source-buttons"><button id="audio-system-toggle" class="audio-system-toggle" type="button">CONNECT DESKTOP</button><button id="audio-load" class="audio-load" type="button">OPEN FILE</button></div>
+            <div class="audio-transport"><button id="audio-previous" type="button" aria-label="Previous track" disabled>⏮</button><button id="audio-play" class="audio-play" type="button" aria-label="Play music" disabled>▶</button><button id="audio-next" type="button" aria-label="Next track" disabled>⏭</button></div>
+            <div class="audio-track-meta"><strong id="audio-track-title">NO TRACK LOADED</strong><span id="audio-track-time">00:00 / 00:00</span></div>
+            <input id="audio-seek" class="audio-seek" type="range" min="0" max="1000" value="0" aria-label="Seek through track" disabled />
+            <audio id="music-audio" preload="metadata"></audio>
+          </div>
+          <div class="module-rail module-bottom"><span>LOAD LOCAL AUDIO <b>•</b> ANALYSIS STAYS ON THIS DEVICE</span><span>LIVE FFT</span></div>
+        </section>
+
+        <aside class="telemetry-panel" aria-label="Live system metrics">
+          <div class="telemetry-heading"><span>DEVICE STATUS</span><button id="assistant-open" class="assistant-open" type="button">ASK AI</button></div>
+          <div class="telemetry-block gpu-block">
+            <span class="telemetry-label">GRAPHICS</span>
+            <strong id="side-gpu-name">SCANNING...</strong>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-block resource-block">
+            <div class="telemetry-value-row"><span class="telemetry-label">PROCESSOR</span><strong id="side-cpu-level">--%</strong></div>
+            <div class="side-resource-meter"><div id="side-cpu-bar"></div></div>
+            <div class="telemetry-value-row memory-value-row"><span class="telemetry-label">CPU TEMP</span><strong id="side-cpu-temperature">--°</strong></div>
+            <div class="side-resource-meter temperature-meter"><div id="side-cpu-temperature-bar"></div></div>
+            <div class="telemetry-value-row memory-value-row"><span class="telemetry-label">MEMORY</span><strong id="side-memory-level">--%</strong></div>
+            <div class="side-resource-meter memory-meter"><div id="side-memory-bar"></div></div>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-block">
+            <div class="telemetry-value-row"><span class="telemetry-label">BATTERY</span><strong id="side-battery-level">--%</strong></div>
+            <div class="side-battery-meter"><div id="side-battery-bar"></div></div>
+            <span id="side-charge-status" class="telemetry-note">STATUS: SCANNING</span>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-block uptime-block">
+            <span class="telemetry-label">SESSION UPTIME</span>
+            <strong id="side-uptime">--</strong>
+          </div>
+          <section class="break-panel" aria-label="Customizable break timer">
+            <div class="break-heading"><span>WELLNESS BREAK</span><strong id="break-countdown">01:00:00</strong></div>
+            <label class="break-duration" for="break-interval-hours">BREAK INTERVAL <span>(HOURS)</span>
+              <input id="break-interval-hours" type="number" min="1" max="12" step="1" value="1" />
+            </label>
+            <div class="break-controls">
+              <button id="break-toggle" type="button">ENABLE REMINDER</button>
+              <button id="break-reset" type="button">RESET TIMER</button>
+            </div>
+            <p id="break-status" aria-live="polite">REPEAT // EVERY 1 HOUR</p>
+          </section>
+          <div class="telemetry-spacer"></div>
+          <div class="telemetry-source"><span>DATA SOURCE</span><strong id="side-source">NODE SYS</strong></div>
+        </aside>
+      </div>
+
+      <section id="assistant-panel" class="assistant-panel" aria-label="Cybernet troubleshooting assistant" hidden>
+        <header class="assistant-header">
+          <div><span class="assistant-kicker">CYBERNET // LOCAL AI ENGINE</span><h2>System Assistant</h2></div>
+          <button id="assistant-close" type="button" aria-label="Close assistant">×</button>
+        </header>
+        <div class="assistant-engine-bar"><span id="assistant-engine-status" class="engine-status">CHECKING LOCAL ENGINE…</span><button id="assistant-refresh" type="button">REFRESH</button></div>
+        <div id="assistant-setup" class="assistant-setup" hidden>
+          <strong>LOCAL AI ISN’T READY</strong>
+          <p id="assistant-setup-copy">Install Ollama, press Refresh so Cybernet can start its local engine, then run the model command in a terminal.</p>
+          <code id="assistant-setup-command">sudo pacman -S ollama</code>
+          <code class="assistant-model-command">ollama run qwen2.5:3b</code>
+          <button id="assistant-copy-setup" type="button">COPY SETUP COMMANDS</button>
+        </div>
+        <label class="assistant-model-label" for="assistant-model">MODEL</label>
+        <select id="assistant-model" class="assistant-model" aria-label="Choose local AI model" disabled><option>Offline diagnostics</option></select>
+        <p class="assistant-intro">Ask a question or describe a problem. When Ollama is connected, Cybernet can answer general questions and check recent app errors.</p>
+        <div id="assistant-answer" class="assistant-answer" aria-live="polite">Start a local model with <code>ollama run qwen2.5:3b</code>, then select Refresh. Offline diagnostics are available while the model is disconnected.</div>
+        <form id="assistant-form" class="assistant-form">
+          <input id="assistant-question" type="text" maxlength="1200" placeholder="e.g. Fullscreen does not open" autocomplete="off" required />
+          <button id="assistant-submit" type="submit">DIAGNOSE</button>
+        </form>
+        <p class="assistant-footnote">LOCAL MODEL <span>•</span> FIXES REQUIRE YOUR APPROVAL</p>
+      </section>
+      <section id="admin-panel" class="admin-panel" aria-label="Owner-only login dashboard" hidden>
+        <header class="admin-header">
+          <div><span class="assistant-kicker">CYBERNET // OWNER ACCESS</span><h2>Login Monitor</h2></div>
+          <button id="admin-close" type="button" aria-label="Close admin dashboard">×</button>
+        </header>
+        <form id="admin-pin-form" class="admin-pin-form">
+          <p id="admin-pin-intro">Enter your admin passphrase to view local login activity.</p>
+          <label for="admin-pin">ADMIN PASSPHRASE</label>
+          <input id="admin-pin" type="password" minlength="8" maxlength="64" autocomplete="current-password" required />
+          <label id="admin-confirm-label" for="admin-pin-confirm" hidden>CONFIRM PASSPHRASE</label>
+          <input id="admin-pin-confirm" type="password" minlength="8" maxlength="64" autocomplete="new-password" hidden />
+          <button id="admin-pin-submit" type="submit">UNLOCK ADMIN VIEW</button>
+          <p id="admin-feedback" aria-live="polite"></p>
+        </form>
+        <div id="admin-dashboard-view" class="admin-dashboard-view" hidden>
+          <div class="admin-stats">
+            <article><span>TOTAL LOGINS</span><strong id="admin-total-logins">0</strong></article>
+            <article><span>LOCAL PROFILES</span><strong id="admin-unique-users">0</strong></article>
+          </div>
+          <div class="admin-table-heading"><span>RECENT LOCAL ACCESS</span><button id="admin-refresh" type="button">REFRESH</button></div>
+          <div class="admin-table-scroll"><table><thead><tr><th>PROFILE</th><th>USERNAME</th><th>LOGINS</th><th>LAST SEEN</th></tr></thead><tbody id="admin-user-rows"></tbody></table></div>
+          <button id="admin-logout" class="admin-logout" type="button">LOCK ADMIN VIEW</button>
+          <p class="admin-local-note">LOCAL DEVICE LOGS ONLY • SAVED TO THIS APP PROFILE</p>
+        </div>
+      </section>
+      <footer class="widget-footer"><span>CYBERNET <b>•</b> DESKTOP COMPANION</span><span><i></i> ALL SYSTEMS NOMINAL</span></footer>
+    </main>
+    <div class="crt-overlay" aria-hidden="true"></div>
+  </div>
+  <section id="profile-onboarding" class="profile-onboarding" aria-label="Personalize Cybernet" hidden>
+    <form id="profile-form" class="profile-card">
+      <span class="assistant-kicker">CYBERNET // PERSONAL SETUP</span>
+      <h2 id="profile-title">Welcome to your orbital desk.</h2>
+      <p id="profile-intro">Sign in with your local account or create one on this computer.</p>
+      <label for="profile-server-url">SHARED SERVER URL <span>(OPTIONAL)</span></label>
+      <input id="profile-server-url" type="url" autocomplete="url" placeholder="https://your-cybernet-domain.example" />
+      <small>Set this to share accounts and sign-in activity across computers.</small>
+      <label id="profile-display-label" for="profile-display-name">DISPLAY NAME</label>
+      <input id="profile-display-name" name="displayName" maxlength="40" autocomplete="name" placeholder="e.g. Chinmay" required />
+      <label for="profile-username">USERNAME</label>
+      <div class="username-field"><span>@</span><input id="profile-username" name="username" maxlength="24" pattern="[A-Za-z0-9_]{2,24}" autocomplete="username" placeholder="e.g. chinmay" required /></div>
+      <label for="profile-passphrase">PASSPHRASE</label>
+      <input id="profile-passphrase" type="password" minlength="8" maxlength="64" autocomplete="current-password" placeholder="At least 8 characters" required />
+      <small id="profile-hint">User accounts and login counts stay on this computer.</small>
+      <p id="profile-feedback" aria-live="polite"></p>
+      <button id="profile-submit" type="submit">SIGN IN</button>
+      <button id="profile-mode-toggle" class="profile-mode-toggle" type="button">CREATE A LOCAL ACCOUNT</button>
+      <button id="profile-cancel" class="profile-cancel" type="button" hidden>CANCEL</button>
+    </form>
+  </section>
+  <section class="island-view" aria-label="Cybernet break reminder">
+    <div class="island-mark" title="Drag the island to move it" aria-label="Cybernet island">CN</div>
+    <div class="island-copy">
+      <div class="island-topline"><span id="island-city">BENGALURU</span><time id="island-clock">--:--</time></div>
+      <div id="island-status" class="island-status">BREAK REMINDER // READY</div>
+    </div>
+    <div id="island-countdown" class="island-countdown">01:00:00</div>
+    <button id="island-restore" type="button" aria-label="Restore full widget">⤢</button>
+  </section>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "uuid": "cybernet-dashboard@chinmay.local",
+  "name": "Cybernet Dashboard Quick Setting",
+  "description": "Open the Cybernet Y2K system dashboard from GNOME Quick Settings.",
+  "shell-version": ["51"],
+  "version": 1
+}

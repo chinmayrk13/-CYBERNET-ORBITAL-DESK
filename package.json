@@ -1,0 +1,19 @@
+{
+  "name": "y2k-cyber-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "admin:server": "node server/server.js",
+    "install:gnome-extension": "bash scripts/install-gnome-extension.sh",
+    "prestart": "npm run build",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.2.1",
+    "vite": "^8.3.5"
+  }
+}

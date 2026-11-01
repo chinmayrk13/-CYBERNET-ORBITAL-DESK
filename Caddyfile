@@ -1,0 +1,4 @@
+{$CYBERNET_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy cybernet-api:4782
+}

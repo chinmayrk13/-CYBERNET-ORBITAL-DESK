@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>CYBERNET // ADMIN</title>
+  <link rel="stylesheet" href="/admin.css" />
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Cybernet Admin home"><span class="brand-mark">CN</span><span>CYBERNET <b>OPS</b></span></a>
+    <div class="topbar-right"><span id="service-status" class="service-status"><i></i> CONNECTING</span><button id="web-logout" type="button" hidden>LOG OUT</button></div>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">OWNER CONSOLE <span>•</span> SHARED LOGIN SERVICE</p>
+        <h1>Manage your <em>Cybernet</em> users.</h1>
+        <p class="intro-copy">Review sign-ins across connected app copies, invite another admin, and manage user access from one place.</p>
+      </div>
+      <div class="node-card"><span>NODE STATUS</span><strong id="node-status">SYNCING</strong><small id="node-count">WAITING FOR SERVICE</small></div>
+    </section>
+
+    <section id="access-card" class="access-card">
+      <div class="access-heading"><span class="eyebrow">SECURE ACCESS</span><span class="access-tag">OWNER / ADMIN</span></div>
+      <h2 id="access-title">Sign in</h2>
+      <p id="access-copy">Use your Cybernet administrator account to open the shared dashboard.</p>
+      <form id="access-form">
+        <div id="setup-token-wrap" hidden><label for="setup-token">ONE-TIME SERVER SETUP TOKEN</label><input id="setup-token" type="password" autocomplete="off" /></div>
+        <div id="display-name-wrap" hidden><label for="display-name">DISPLAY NAME</label><input id="display-name" maxlength="40" autocomplete="name" /></div>
+        <label for="username">USERNAME</label><input id="username" maxlength="24" autocomplete="username" required />
+        <label for="password">PASSPHRASE</label><input id="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required />
+        <div id="invite-wrap" hidden><label for="invite-code">ADMIN INVITE CODE <span>(OPTIONAL)</span></label><input id="invite-code" maxlength="20" autocomplete="off" /></div>
+        <button id="access-submit" class="primary-button" type="submit">SIGN IN</button>
+      </form>
+      <p id="access-message" class="access-message" role="status"></p>
+      <button id="access-mode-toggle" class="text-button" type="button" hidden>CREATE AN ACCOUNT</button>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="dashboard-heading"><div><p class="eyebrow">LIVE USER ACTIVITY</p><h2>Access overview</h2></div><button id="refresh-dashboard" type="button">↻ REFRESH</button></div>
+      <div class="metric-grid">
+        <article class="metric-card"><span>TOTAL SIGN-INS</span><strong id="total-logins">0</strong><small>Successful app and web sign-ins</small></article>
+        <article class="metric-card"><span>REGISTERED USERS</span><strong id="unique-users">0</strong><small>Accounts across connected app copies</small></article>
+        <article class="metric-card"><span>ACTIVE ADMINS</span><strong id="admin-count">0</strong><small>Owner and invited admins</small></article>
+      </div>
+
+      <section class="content-card">
+        <div class="section-heading"><div><h3>People and access</h3><p>Enable, disable, or promote an account.</p></div><button id="create-invite" class="secondary-button" type="button">＋ INVITE ADMIN</button></div>
+        <div id="invite-result" class="invite-result" hidden></div>
+        <div class="table-scroll"><table><thead><tr><th>PERSON</th><th>ROLE</th><th>SIGN-INS</th><th>LAST SEEN</th><th>ACCESS</th><th></th></tr></thead><tbody id="user-rows"></tbody></table></div>
+      </section>
+
+      <section class="content-card recent-card">
+        <div class="section-heading"><div><h3>Recent sign-ins</h3><p>Latest successful logins from connected installations.</p></div></div>
+        <div id="recent-logins" class="recent-logins"></div>
+      </section>
+      <p class="data-note">ACCOUNT PASSWORDS ARE HASHED • LOGIN EVENTS STORE USERNAME, TIME, AND APP/WEB SOURCE</p>
+    </section>
+  </main>
+  <footer><span>CYBERNET OPS</span><span>LOCAL-FIRST DESKTOP • SHARED ADMIN SERVICE</span></footer>
+</body>
+</html>
